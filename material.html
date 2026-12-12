@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Stock - BuildPro ERP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-box">BP</div>
+                <div>
+                    <h2>BuildPro</h2>
+                    <span>Construction ERP</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">📊 Dashboard</a>
+                <a href="projects.html" class="nav-link">🏗️ Project Planning</a>
+                <a href="labour.html" class="nav-link">👷 Labour Management</a>
+                <a href="material.html" class="nav-link active">🧱 Material Stock</a>
+                <a href="expenses.html" class="nav-link">💰 Expenses &amp; Billing</a>
+                <a href="reports.html" class="nav-link">📈 Progress Reports</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="reset-btn" onclick="resetDemoData()">🔄 Reset Demo Data</button>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Material Inventory &amp; Stock Control</h1>
+                <div class="user-info">
+                    <span class="badge">Live Local Sync</span>
+                    <strong>Site Admin</strong>
+                </div>
+            </header>
+            <div class="card form-card">
+                <h3>Add Construction Material</h3>
+                <form id="material-form" class="grid-form">
+                    <input type="text" id="mat-name" placeholder="Material Name (e.g. OPC 53 Cement)" required>
+                    <input type="text" id="mat-unit" placeholder="Unit (Bags, Tons, Brass, Nos)" required>
+                    <input type="number" id="mat-qty" placeholder="Current Stock Qty" min="0" required>
+                    <input type="number" id="mat-min" placeholder="Min Alert Level" min="0" required>
+                    <input type="number" id="mat-price" placeholder="Unit Price (₹)" min="1" required>
+                    <button type="submit" class="btn-primary">+ Add Material</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header-flex">
+                    <h3>Live Warehouse &amp; Site Stock</h3>
+                    <div class="summary-pill">Total Stock Value: <strong id="total-stock-value">₹0</strong></div>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Material Name</th>
+                                <th>Available Qty</th>
+                                <th>Unit</th>
+                                <th>Unit Rate</th>
+                                <th>Total Value</th>
+                                <th>Status</th>
+                                <th>Update Stock</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="material-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
